@@ -1,35 +1,34 @@
-class G:
-    def __init__(self, n):
-        self.n = n
-        print("Enter adjacency matrix:")
-        self.a = [list(map(int, input().split())) for _ in range(n)]
-        self.v = [0] * n
+from collections import deque, defaultdict
 
-    def bfs(self):
-        q = [0] * 100   # Queue using array
-        front = -1
-        rear = -1
+def BFS(graph, start):
+    visited = set()
+    queue = deque()
+    
+    visited.add(start)
+    queue.append(start)
+    print("\nBFS Traversal:")
 
-        # Start from node 0
-        rear += 1
-        q[rear] = 0
-        self.v[0] = 1
+    while queue:
+        vertex = queue.popleft()
+        print(vertex, end=" ")
+        
+        for neighbor in graph[vertex]:
+            if neighbor not in visited:
+                visited.add(neighbor)
+                queue.append(neighbor)
 
-        print("BFS Traversal:")
+graph = defaultdict(list)
 
-        while front != rear:
-            front += 1
-            x = q[front]
-            print(x + 1, end=" ")
+edges = int(input("Enter number of edges: "))
+print("Enter edges (e.g., A B):")
+for _ in range(edges):
+    u, v = input().split()
+    graph[u].append(v)
+    graph[v].append(u)  # Remove this line if your graph is directed
 
-            for i in range(self.n):
-                if self.a[x][i] == 1 and self.v[i] == 0:
-                    rear += 1
-                    q[rear] = i
-                    self.v[i] = 1
+start_node = input("Enter starting node: ")
 
-
-# Driver Code
-n = int(input("Enter number of nodes: "))
-g = G(n)
-g.bfs()
+if start_node in graph:
+    BFS(graph, start_node)
+else:
+    print("Starting node not found in the graph.")
